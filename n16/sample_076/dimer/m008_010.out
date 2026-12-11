@@ -1,0 +1,1681 @@
+
+                                 *****************
+                                 * O   R   C   A *
+                                 *****************
+
+                                            #,                                       
+                                            ###                                      
+                                            ####                                     
+                                            #####                                    
+                                            ######                                   
+                                           ########,                                 
+                                     ,,################,,,,,                         
+                               ,,#################################,,                 
+                          ,,##########################################,,             
+                       ,#########################################, ''#####,          
+                    ,#############################################,,   '####,        
+                  ,##################################################,,,,####,       
+                ,###########''''           ''''###############################       
+              ,#####''   ,,,,##########,,,,          '''####'''          '####       
+            ,##' ,,,,###########################,,,                        '##       
+           ' ,,###''''                  '''############,,,                           
+         ,,##''                                '''############,,,,        ,,,,,,###''
+      ,#''                                            '''#######################'''  
+     '                                                          ''''####''''         
+             ,#######,   #######,   ,#######,      ##                                
+            ,#'     '#,  ##    ##  ,#'     '#,    #''#        ######   ,####,        
+            ##       ##  ##   ,#'  ##            #'  '#       #        #'  '#        
+            ##       ##  #######   ##           ,######,      #####,   #    #        
+            '#,     ,#'  ##    ##  '#,     ,#' ,#      #,         ##   #,  ,#        
+             '#######'   ##     ##  '#######'  #'      '#     #####' # '####'        
+
+
+
+                  #######################################################
+                  #                        -***-                        #
+                  #          Department of theory and spectroscopy      #
+                  #    Directorship and core code : Frank Neese         #
+                  #        Max Planck Institute fuer Kohlenforschung    #
+                  #                Kaiser Wilhelm Platz 1               #
+                  #                 D-45470 Muelheim/Ruhr               #
+                  #                      Germany                        #
+                  #                                                     #
+                  #                  All rights reserved                #
+                  #                        -***-                        #
+                  #######################################################
+
+
+                         Program Version 5.0.4 -  RELEASE  -
+
+
+ With contributions from (in alphabetic order):
+   Daniel Aravena         : Magnetic Suceptibility
+   Michael Atanasov       : Ab Initio Ligand Field Theory (pilot matlab implementation)
+   Alexander A. Auer      : GIAO ZORA, VPT2 properties, NMR spectrum
+   Ute Becker             : Parallelization
+   Giovanni Bistoni       : ED, misc. LED, open-shell LED, HFLD
+   Martin Brehm           : Molecular dynamics
+   Dmytro Bykov           : SCF Hessian
+   Vijay G. Chilkuri      : MRCI spin determinant printing, contributions to CSF-ICE
+   Dipayan Datta          : RHF DLPNO-CCSD density
+   Achintya Kumar Dutta   : EOM-CC, STEOM-CC
+   Dmitry Ganyushin       : Spin-Orbit,Spin-Spin,Magnetic field MRCI
+   Miquel Garcia          : C-PCM and meta-GGA Hessian, CC/C-PCM, Gaussian charge scheme
+   Yang Guo               : DLPNO-NEVPT2, F12-NEVPT2, CIM, IAO-localization
+   Andreas Hansen         : Spin unrestricted coupled pair/coupled cluster methods
+   Benjamin Helmich-Paris : MC-RPA, TRAH-SCF, COSX integrals
+   Lee Huntington         : MR-EOM, pCC
+   Robert Izsak           : Overlap fitted RIJCOSX, COSX-SCS-MP3, EOM
+   Marcus Kettner         : VPT2
+   Christian Kollmar      : KDIIS, OOCD, Brueckner-CCSD(T), CCSD density, CASPT2, CASPT2-K
+   Simone Kossmann        : Meta GGA functionals, TD-DFT gradient, OOMP2, MP2 Hessian
+   Martin Krupicka        : Initial AUTO-CI
+   Lucas Lang             : DCDCAS
+   Marvin Lechner         : AUTO-CI (C++ implementation), FIC-MRCC
+   Dagmar Lenk            : GEPOL surface, SMD
+   Dimitrios Liakos       : Extrapolation schemes; Compound Job, initial MDCI parallelization
+   Dimitrios Manganas     : Further ROCIS development; embedding schemes
+   Dimitrios Pantazis     : SARC Basis sets
+   Anastasios Papadopoulos: AUTO-CI, single reference methods and gradients
+   Taras Petrenko         : DFT Hessian,TD-DFT gradient, ASA, ECA, R-Raman, ABS, FL, XAS/XES, NRVS
+   Peter Pinski           : DLPNO-MP2, DLPNO-MP2 Gradient
+   Christoph Reimann      : Effective Core Potentials
+   Marius Retegan         : Local ZFS, SOC
+   Christoph Riplinger    : Optimizer, TS searches, QM/MM, DLPNO-CCSD(T), (RO)-DLPNO pert. Triples
+   Tobias Risthaus        : Range-separated hybrids, TD-DFT gradient, RPA, STAB
+   Michael Roemelt        : Original ROCIS implementation
+   Masaaki Saitow         : Open-shell DLPNO-CCSD energy and density
+   Barbara Sandhoefer     : DKH picture change effects
+   Avijit Sen             : IP-ROCIS
+   Kantharuban Sivalingam : CASSCF convergence, NEVPT2, FIC-MRCI
+   Bernardo de Souza      : ESD, SOC TD-DFT
+   Georgi Stoychev        : AutoAux, RI-MP2 NMR, DLPNO-MP2 response
+   Willem Van den Heuvel  : Paramagnetic NMR
+   Boris Wezisla          : Elementary symmetry handling
+   Frank Wennmohs         : Technical directorship
+
+
+ We gratefully acknowledge several colleagues who have allowed us to
+ interface, adapt or use parts of their codes:
+   Stefan Grimme, W. Hujo, H. Kruse, P. Pracht,  : VdW corrections, initial TS optimization,
+                  C. Bannwarth, S. Ehlert          DFT functionals, gCP, sTDA/sTD-DF
+   Ed Valeev, F. Pavosevic, A. Kumar             : LibInt (2-el integral package), F12 methods
+   Garnet Chan, S. Sharma, J. Yang, R. Olivares  : DMRG
+   Ulf Ekstrom                                   : XCFun DFT Library
+   Mihaly Kallay                                 : mrcc  (arbitrary order and MRCC methods)
+   Jiri Pittner, Ondrej Demel                    : Mk-CCSD
+   Frank Weinhold                                : gennbo (NPA and NBO analysis)
+   Christopher J. Cramer and Donald G. Truhlar   : smd solvation model
+   Lars Goerigk                                  : TD-DFT with DH, B97 family of functionals
+   V. Asgeirsson, H. Jonsson                     : NEB implementation
+   FAccTs GmbH                                   : IRC, NEB, NEB-TS, DLPNO-Multilevel, CI-OPT
+                                                   MM, QMMM, 2- and 3-layer-ONIOM, Crystal-QMMM,
+                                                   LR-CPCM, SF, NACMEs, symmetry and pop. for TD-DFT,
+                                                   nearIR, NL-DFT gradient (VV10), updates on ESD,
+                                                   ML-optimized integration grids
+   S Lehtola, MJT Oliveira, MAL Marques          : LibXC Library
+   Liviu Ungur et al                             : ANISO software
+
+
+ Your calculation uses the libint2 library for the computation of 2-el integrals
+ For citations please refer to: http://libint.valeyev.net
+
+ Your ORCA version has been built with support for libXC version: 5.1.0
+ For citations please refer to: https://tddft.org/programs/libxc/
+
+ This ORCA versions uses:
+   CBLAS   interface :  Fast vector & matrix operations
+   LAPACKE interface :  Fast linear algebra routines
+   SCALAPACK package :  Parallel linear algebra routines
+   Shared memory     :  Shared parallel matrices
+   BLAS/LAPACK       :  OpenBLAS 0.3.15  USE64BITINT DYNAMIC_ARCH NO_AFFINITY Zen SINGLE_THREADED
+        Core in use  :  Zen
+   Copyright (c) 2011-2014, The OpenBLAS Project
+
+
+================================================================================
+
+----- Orbital basis set information -----
+Your calculation utilizes the basis: cc-pVDZ 
+       H, B-Ne : Obtained from the ccRepo (grant-hill.group.shef.ac.uk/ccrepo) Feb. 2017
+                 T. H. Dunning, Jr., J. Chem. Phys. 90, 1007 (1989)
+            He : Obtained from the ccRepo (grant-hill.group.shef.ac.uk/ccrepo) Feb. 2017
+                 D. E. Woon, T. H. Dunning, Jr., J. Chem. Phys. 100, 2975 (1994)
+  Li-Be, Na-Mg : Obtained from the ccRepo (grant-hill.group.shef.ac.uk/ccrepo) Feb. 2017
+                 B. P. Prascher, D. E. Woon, K. A. Peterson, T. H. Dunning, Jr., A. K. Wilson, Theor. Chem. Acc. 128, 69 (2011)
+         Al-Ar : Obtained from the ccRepo (grant-hill.group.shef.ac.uk/ccrepo) Feb. 2017
+                 D. E. Woon, T. H. Dunning, Jr., J. Chem. Phys. 98, 1358 (1993)
+            Ca : Obtained from the Peterson Research Group Website (tyr0.chem.wsu.edu/~kipeters) Feb. 2017
+                 J. Koput, K. A. Peterson, J. Phys. Chem. 106, 9595 (2002)
+         Sc-Zn : Obtained from the ccRepo (grant-hill.group.shef.ac.uk/ccrepo) Feb. 2017
+                 N. B. Balabanov, K. A. Peterson, J. Chem. Phys. 123, 064107 (2005)
+                 N. B. Balabanov, K. A. Peterson, J. Chem. Phys. 125, 074110 (2006)
+         Ga-Kr : Obtained from the ccRepo (grant-hill.group.shef.ac.uk/ccrepo) Feb. 2017
+                 A. K. Wilson, D. E. Woon, K. A. Peterson, T. H. Dunning, Jr., J. Chem. Phys. 110, 7667 (1999)
+
+----- AuxC basis set information -----
+Your calculation utilizes the auxiliary basis: cc-pVDZ/C 
+  H-He, B, Ne, Al-Ar, Ga-Br : Obtained from the EMSL Basis Set Exchange (bse.pnl.gov) Feb. 2017
+                              F. Weigend, A. Kohn, C. Hattig, J. Chem. Phys. 116, 3175 (2002)
+               Li-Be, Na-Mg : Obtained from the EMSL Basis Set Exchange (bse.pnl.gov) Feb. 2017
+                              C. Haettig, Phys. Chem. Chem. Phys. 7, 59 (2005)
+                        C-F : Obtained from the EMSL Basis Set Exchange (bse.pnl.gov) Feb. 2017
+                              C. Haettig, Phys. Chem. Chem. Phys. 7, 59 (2005)
+                              F. Weigend, A. Kohn, C. Hattig, J. Chem. Phys. 116, 3175 (2002)
+                         Kr : Obtained from the TURBOMOLE 7.0 basis set library
+                              F. Weigend, A. Kohn, C. Hattig, J. Chem. Phys. 116, 3175 (2002)
+                              S function revised in Sep. 2009
+
+================================================================================
+                                        WARNINGS
+                       Please study these warnings very carefully!
+================================================================================
+
+
+WARNING: No MP2 level density has been requested!
+         To caclulate MP2 level properties use
+         %mp2 Density relaxed end
+         or
+         %mp2 Density unrelaxed end
+
+WARNING: Post HF methods need fully converged wavefunctions
+  ===> : Setting SCFConvForced true
+         You can overwrite this default with %scf ConvForced false 
+
+
+INFO   : the flag for use of the SHARK integral package has been found!
+
+================================================================================
+                                       INPUT FILE
+================================================================================
+NAME = m008_010.inp
+|  1> # Source XYZ: n16/sample_076/dimer/m008_010.xyz
+|  2> ! DLPNO-MP2 cc-pVDZ cc-pVDZ/C TightSCF SP
+|  3> 
+|  4> %pal nprocs 1 end
+|  5> %maxcore 16000
+|  6> 
+|  7> %scf
+|  8>   MaxIter 300
+|  9> end
+| 10> 
+| 11> %output
+| 12>   Print[P_Basis] 2
+| 13>   Print[P_Cartesian] 1
+| 14> end
+| 15> 
+| 16> * xyz 0 1
+| 17> C 11.4759900000 8.3297700000 -2.5247300000
+| 18> C 10.1191900000 7.9289800000 -1.9919900000
+| 19> C 12.3682100000 7.3174700000 -3.0735900000
+| 20> O 11.7429100000 9.5429600000 -2.7318100000
+| 21> H 13.3863300000 7.6958200000 -2.9138200000
+| 22> H 12.2536300000 7.2731200000 -4.2119600000
+| 23> H 12.2010600000 6.2976900000 -2.6385900000
+| 24> H 9.4349600000 7.8347900000 -2.8249700000
+| 25> H 9.8787200000 8.8957000000 -1.4732500000
+| 26> H 10.1746300000 7.1278800000 -1.2764300000
+| 27> C 2.4197000000 2.4857400000 -8.3735400000
+| 28> C 2.6921500000 2.3183000000 -6.9488000000
+| 29> C 3.5870200000 2.1417500000 -9.1919300000
+| 30> O 1.3434100000 2.8352800000 -8.8038200000
+| 31> H 3.3154500000 2.0380900000 -10.2447300000
+| 32> H 4.0397500000 1.1797300000 -8.9446300000
+| 33> H 4.3771200000 2.9767500000 -9.1504300000
+| 34> H 3.1448100000 1.2830100000 -6.8188900000
+| 35> H 1.7561000000 2.3700600000 -6.3368500000
+| 36> H 3.3681400000 3.1613300000 -6.6451700000
+| 37> *
+| 38> 
+| 39>                          ****END OF INPUT****
+================================================================================
+
+                       ****************************
+                       * Single Point Calculation *
+                       ****************************
+
+---------------------------------
+CARTESIAN COORDINATES (ANGSTROEM)
+---------------------------------
+  C     11.475990    8.329770   -2.524730
+  C     10.119190    7.928980   -1.991990
+  C     12.368210    7.317470   -3.073590
+  O     11.742910    9.542960   -2.731810
+  H     13.386330    7.695820   -2.913820
+  H     12.253630    7.273120   -4.211960
+  H     12.201060    6.297690   -2.638590
+  H      9.434960    7.834790   -2.824970
+  H      9.878720    8.895700   -1.473250
+  H     10.174630    7.127880   -1.276430
+  C      2.419700    2.485740   -8.373540
+  C      2.692150    2.318300   -6.948800
+  C      3.587020    2.141750   -9.191930
+  O      1.343410    2.835280   -8.803820
+  H      3.315450    2.038090  -10.244730
+  H      4.039750    1.179730   -8.944630
+  H      4.377120    2.976750   -9.150430
+  H      3.144810    1.283010   -6.818890
+  H      1.756100    2.370060   -6.336850
+  H      3.368140    3.161330   -6.645170
+
+----------------------------
+CARTESIAN COORDINATES (A.U.)
+----------------------------
+  NO LB      ZA    FRAG     MASS         X           Y           Z
+   0 C     6.0000    0    12.011   21.686478   15.740984   -4.771048
+   1 C     6.0000    0    12.011   19.122498   14.983601   -3.764316
+   2 C     6.0000    0    12.011   23.372530   13.828014   -5.808243
+   3 O     8.0000    0    15.999   22.190884   18.033581   -5.162373
+   4 H     1.0000    0     1.008   25.296498   14.542992   -5.506322
+   5 H     1.0000    0     1.008   23.156005   13.744205   -7.959451
+   6 H     1.0000    0     1.008   23.056662   11.900909   -4.986212
+   7 H     1.0000    0     1.008   17.829490   14.805607   -5.338420
+   8 H     1.0000    0     1.008   18.668075   16.810437   -2.784039
+   9 H     1.0000    0     1.008   19.227264   13.469741   -2.412103
+  10 C     6.0000    0    12.011    4.572570    4.697368  -15.823697
+  11 C     6.0000    0    12.011    5.087426    4.380952  -13.131329
+  12 C     6.0000    0    12.011    6.778485    4.047321  -17.370230
+  13 O     8.0000    0    15.999    2.538677    5.357903  -16.636809
+  14 H     1.0000    0     1.008    6.265293    3.851432  -19.359734
+  15 H     1.0000    0     1.008    7.634021    2.229367  -16.902901
+  16 H     1.0000    0     1.008    8.271558    5.625242  -17.291807
+  17 H     1.0000    0     1.008    5.942830    2.424538  -12.885835
+  18 H     1.0000    0     1.008    3.318548    4.478764  -11.974911
+  19 H     1.0000    0     1.008    6.364862    5.974048  -12.557551
+
+--------------------------------
+INTERNAL COORDINATES (ANGSTROEM)
+--------------------------------
+ C      0   0   0     0.000000000000     0.00000000     0.00000000
+ C      1   0   0     1.511737666297     0.00000000     0.00000000
+ C      1   2   0     1.456727537325   119.88437665     0.00000000
+ O      1   2   3     1.259348398538   120.23690676   166.56686031
+ H      3   1   2     1.097835830077   105.88373323   208.03751063
+ H      3   1   2     1.144981115914   109.89060973    95.68511257
+ H      3   1   2     1.121211563845   113.23853016   332.74628654
+ H      2   1   3     1.082080463459   108.62185417   278.56311692
+ H      2   1   3     1.123149396519    97.28052748   167.64954512
+ H      2   1   3     1.075574691595   112.68400396    52.16974034
+ C      8   2   1    10.421748308945   151.66179912   127.13353328
+ C     11   8   2     1.460188078194    54.11075355    26.83673175
+ C     11   8   2     1.466535814292    83.20578049   263.81188658
+ O     11   8   2     1.210668928362   129.75118502   132.76155764
+ H     13  11   8     1.092192062093   111.23920945   213.45986499
+ H     13  11   8     1.091606258364   114.23063887    96.41005374
+ H     13  11   8     1.150306593913   110.87454893   331.06398571
+ H     12  11   8     1.137366725291   106.86304045   246.55001738
+ H     12  11   8     1.119531822951   111.84119319   128.30868314
+ H     12  11   8     1.122431841093   106.86933408     9.43568724
+
+---------------------------
+INTERNAL COORDINATES (A.U.)
+---------------------------
+ C      0   0   0     0.000000000000     0.00000000     0.00000000
+ C      1   0   0     2.856770175634     0.00000000     0.00000000
+ C      1   2   0     2.752816097285   119.88437665     0.00000000
+ O      1   2   3     2.379823580429   120.23690676   166.56686031
+ H      3   1   2     2.074609058851   105.88373323   208.03751063
+ H      3   1   2     2.163700737589   109.89060973    95.68511257
+ H      3   1   2     2.118782793853   113.23853016   332.74628654
+ H      2   1   3     2.044835730804   108.62185417   278.56311692
+ H      2   1   3     2.122444766899    97.28052748   167.64954512
+ H      2   1   3     2.032541603692   112.68400396    52.16974034
+ C      8   2   1    19.694250140563   151.66179912   127.13353328
+ C     11   8   2     2.759355571804    54.11075355    26.83673175
+ C     11   8   2     2.771351054598    83.20578049   263.81188658
+ O     11   8   2     2.287832713451   129.75118502   132.76155764
+ H     13  11   8     2.063943882999   111.23920945   213.45986499
+ H     13  11   8     2.062836874383   114.23063887    96.41005374
+ H     13  11   8     2.173764432540   110.87454893   331.06398571
+ H     12  11   8     2.149311624636   106.86304045   246.55001738
+ H     12  11   8     2.115608543587   111.84119319   128.30868314
+ H     12  11   8     2.121088783659   106.86933408     9.43568724
+
+---------------------
+BASIS SET INFORMATION
+---------------------
+There are 3 groups of distinct atoms
+
+ Group   1 Type C   : 17s4p1d contracted to 3s2p1d pattern {881/31/1}
+ Group   2 Type O   : 17s4p1d contracted to 3s2p1d pattern {881/31/1}
+ Group   3 Type H   : 4s1p contracted to 2s1p pattern {31/1}
+
+Atom   0C    basis set group =>   1
+Atom   1C    basis set group =>   1
+Atom   2C    basis set group =>   1
+Atom   3O    basis set group =>   2
+Atom   4H    basis set group =>   3
+Atom   5H    basis set group =>   3
+Atom   6H    basis set group =>   3
+Atom   7H    basis set group =>   3
+Atom   8H    basis set group =>   3
+Atom   9H    basis set group =>   3
+Atom  10C    basis set group =>   1
+Atom  11C    basis set group =>   1
+Atom  12C    basis set group =>   1
+Atom  13O    basis set group =>   2
+Atom  14H    basis set group =>   3
+Atom  15H    basis set group =>   3
+Atom  16H    basis set group =>   3
+Atom  17H    basis set group =>   3
+Atom  18H    basis set group =>   3
+Atom  19H    basis set group =>   3
+
+-------------------------
+BASIS SET IN INPUT FORMAT
+-------------------------
+
+ # Basis set for element : H 
+ NewGTO H 
+ S 3 
+   1      13.0100000000      0.0334987264
+   2       1.9620000000      0.2348008012
+   3       0.4446000000      0.8136829579
+ S 1 
+   1       0.1220000000      1.0000000000
+ P 1 
+   1       0.7270000000      1.0000000000
+  end;
+
+ # Basis set for element : C 
+ NewGTO C 
+ S 8 
+   1    6665.0000000000      0.0006915840
+   2    1000.0000000000      0.0053257962
+   3     228.0000000000      0.0270607210
+   4      64.7100000000      0.1016568461
+   5      21.0600000000      0.2745748236
+   6       7.4950000000      0.4482943189
+   7       2.7970000000      0.2849026107
+   8       0.5215000000      0.0151948592
+ S 8 
+   1    6665.0000000000     -0.0002932697
+   2    1000.0000000000     -0.0023180355
+   3     228.0000000000     -0.0114997860
+   4      64.7100000000     -0.0468267270
+   5      21.0600000000     -0.1284661688
+   6       7.4950000000     -0.3012662725
+   7       2.7970000000     -0.2556307023
+   8       0.5215000000      1.0937933610
+ S 1 
+   1       0.1596000000      1.0000000000
+ P 3 
+   1       9.4390000000      0.0569792516
+   2       2.0020000000      0.3132072115
+   3       0.5456000000      0.7603767417
+ P 1 
+   1       0.1517000000      1.0000000000
+ D 1 
+   1       0.5500000000      1.0000000000
+  end;
+
+ # Basis set for element : O 
+ NewGTO O 
+ S 8 
+   1   11720.0000000000      0.0007096459
+   2    1759.0000000000      0.0054672723
+   3     400.8000000000      0.0278231186
+   4     113.7000000000      0.1047477397
+   5      37.0300000000      0.2829208464
+   6      13.2700000000      0.4484952387
+   7       5.0250000000      0.2708168852
+   8       1.0130000000      0.0154502916
+ S 8 
+   1   11720.0000000000     -0.0003144434
+   2    1759.0000000000     -0.0024821377
+   3     400.8000000000     -0.0123163554
+   4     113.7000000000     -0.0505389173
+   5      37.0300000000     -0.1393849033
+   6      13.2700000000     -0.3250774948
+   7       5.0250000000     -0.2298483076
+   8       1.0130000000      1.0953793468
+ S 1 
+   1       0.3023000000      1.0000000000
+ P 3 
+   1      17.7000000000      0.0626791663
+   2       3.8540000000      0.3335365659
+   3       1.0460000000      0.7412396416
+ P 1 
+   1       0.2753000000      1.0000000000
+ D 1 
+   1       1.1850000000      1.0000000000
+  end;
+
+---------------------------------
+AUXILIARY/C BASIS SET INFORMATION
+---------------------------------
+There are 3 groups of distinct atoms
+
+ Group   1 Type C   : 7s5p4d2f contracted to 7s5p4d2f pattern {1111111/11111/1111/11}
+ Group   2 Type O   : 7s5p4d2f contracted to 7s5p4d2f pattern {1111111/11111/1111/11}
+ Group   3 Type H   : 3s2p1d contracted to 3s2p1d pattern {111/11/1}
+
+Atom   0C    basis set group =>   1
+Atom   1C    basis set group =>   1
+Atom   2C    basis set group =>   1
+Atom   3O    basis set group =>   2
+Atom   4H    basis set group =>   3
+Atom   5H    basis set group =>   3
+Atom   6H    basis set group =>   3
+Atom   7H    basis set group =>   3
+Atom   8H    basis set group =>   3
+Atom   9H    basis set group =>   3
+Atom  10C    basis set group =>   1
+Atom  11C    basis set group =>   1
+Atom  12C    basis set group =>   1
+Atom  13O    basis set group =>   2
+Atom  14H    basis set group =>   3
+Atom  15H    basis set group =>   3
+Atom  16H    basis set group =>   3
+Atom  17H    basis set group =>   3
+Atom  18H    basis set group =>   3
+Atom  19H    basis set group =>   3
+
+-------------------------------------
+AUXILIARY/C BASIS SET IN INPUT FORMAT
+-------------------------------------
+
+ # Auxiliary/C basis set for element : H 
+ NewAuxCGTO H 
+ S 1 
+   1       5.1158895200      1.0000000000
+ S 1 
+   1       1.1429652800      1.0000000000
+ S 1 
+   1       0.2916615300      1.0000000000
+ P 1 
+   1       1.9149640300      1.0000000000
+ P 1 
+   1       0.9864012400      1.0000000000
+ D 1 
+   1       1.1720834700      1.0000000000
+  end;
+
+ # Auxiliary/C basis set for element : C 
+ NewAuxCGTO C 
+ S 1 
+   1      62.7453000000      1.0000000000
+ S 1 
+   1      13.8045000000      1.0000000000
+ S 1 
+   1       4.7727700000      1.0000000000
+ S 1 
+   1       1.5133300000      1.0000000000
+ S 1 
+   1       0.7826970000      1.0000000000
+ S 1 
+   1       0.4090720000      1.0000000000
+ S 1 
+   1       0.2067960000      1.0000000000
+ P 1 
+   1      20.8851000000      1.0000000000
+ P 1 
+   1       6.0052300000      1.0000000000
+ P 1 
+   1       1.7206000000      1.0000000000
+ P 1 
+   1       0.7544650000      1.0000000000
+ P 1 
+   1       0.3216670000      1.0000000000
+ D 1 
+   1      10.1715000000      1.0000000000
+ D 1 
+   1       2.6784400000      1.0000000000
+ D 1 
+   1       0.9225150000      1.0000000000
+ D 1 
+   1       0.3408420000      1.0000000000
+ F 1 
+   1       2.7429300000      1.0000000000
+ F 1 
+   1       0.8957560000      1.0000000000
+  end;
+
+ # Auxiliary/C basis set for element : O 
+ NewAuxCGTO O 
+ S 1 
+   1     109.4610000000      1.0000000000
+ S 1 
+   1      25.5780000000      1.0000000000
+ S 1 
+   1       9.5514800000      1.0000000000
+ S 1 
+   1       2.9396000000      1.0000000000
+ S 1 
+   1       1.3963800000      1.0000000000
+ S 1 
+   1       0.9050610000      1.0000000000
+ S 1 
+   1       0.4213760000      1.0000000000
+ P 1 
+   1      36.1292000000      1.0000000000
+ P 1 
+   1      10.8817000000      1.0000000000
+ P 1 
+   1       3.2059400000      1.0000000000
+ P 1 
+   1       1.4038700000      1.0000000000
+ P 1 
+   1       0.6127630000      1.0000000000
+ D 1 
+   1      15.2511000000      1.0000000000
+ D 1 
+   1       4.5208700000      1.0000000000
+ D 1 
+   1       1.8122100000      1.0000000000
+ D 1 
+   1       0.5922010000      1.0000000000
+ F 1 
+   1       4.2219400000      1.0000000000
+ F 1 
+   1       1.7902100000      1.0000000000
+  end;
+
+------------------------------------------------------------------------------
+                           ORCA GTO INTEGRAL CALCULATION
+------------------------------------------------------------------------------
+------------------------------------------------------------------------------
+                   ___                                                        
+                  /   \      - P O W E R E D   B Y -                         
+                 /     \                                                     
+                 |  |  |   _    _      __       _____    __    __             
+                 |  |  |  | |  | |    /  \     |  _  \  |  |  /  |          
+                  \  \/   | |  | |   /    \    | | | |  |  | /  /          
+                 / \  \   | |__| |  /  /\  \   | |_| |  |  |/  /          
+                |  |  |   |  __  | /  /__\  \  |    /   |      \           
+                |  |  |   | |  | | |   __   |  |    \   |  |\   \          
+                \     /   | |  | | |  |  |  |  | |\  \  |  | \   \       
+                 \___/    |_|  |_| |__|  |__|  |_| \__\ |__|  \__/        
+                                                                              
+                      - O R C A' S   B I G   F R I E N D -                    
+                                      &                                       
+                       - I N T E G R A L  F E E D E R -                       
+                                                                              
+ v1 FN, 2020, v2 2021                                                         
+------------------------------------------------------------------------------
+
+
+Reading SHARK input file m008_010.SHARKINP.tmp ... ok
+----------------------
+SHARK INTEGRAL PACKAGE
+----------------------
+
+Number of atoms                             ...     20
+Number of basis functions                   ...    220
+Number of shells                            ...    132
+Maximum angular momentum                    ...      2
+Integral batch strategy                     ... SHARK/LIBINT Hybrid
+RI-J (if used) integral strategy            ... SPLIT-RIJ (Revised 2003 algorithm where possible)
+Printlevel                                  ...      1
+Contraction scheme used                     ... PARTIAL GENERAL contraction
+Coulomb Range Separation                    ... NOT USED
+Exchange Range Separation                   ... NOT USED
+Finite Nucleus Model                        ... NOT USED
+Auxiliary Coulomb fitting basis             ... NOT available
+Auxiliary J/K fitting basis                 ... NOT available
+Auxiliary Correlation fitting basis         ... AVAILABLE
+   # of basis functions in Aux-C            ...    616
+   # of shells in Aux-C                     ...    216
+   Maximum angular momentum in Aux-C        ...      3
+Auxiliary 'external' fitting basis          ... NOT available
+Integral threshold                          ...     2.500000e-11
+Primitive cut-off                           ...     2.500000e-12
+Primitive pair pre-selection threshold      ...     2.500000e-12
+
+Calculating pre-screening integrals         ... done (  0.0 sec) Dimension = 132
+Calculating pre-screening integrals (ORCA)  ... done (  0.1 sec) Dimension = 84
+Organizing shell pair data                  ... done (  0.0 sec)
+Shell pair information
+Total number of shell pairs                 ...      8778
+Shell pairs after pre-screening             ...      3904
+Total number of primitive shell pairs       ...     14938
+Primitive shell pairs kept                  ...      6023
+          la=0 lb=0:   1857 shell pairs
+          la=1 lb=0:   1321 shell pairs
+          la=1 lb=1:    210 shell pairs
+          la=2 lb=0:    384 shell pairs
+          la=2 lb=1:    112 shell pairs
+          la=2 lb=2:     20 shell pairs
+
+Calculating one electron integrals          ... done (  0.0 sec)
+Calculating RI/C V-Matrix + Cholesky decomp.... done (  0.0 sec)
+Calculating Nuclear repulsion               ... done (  0.0 sec) ENN=    285.356090163881 Eh
+
+SHARK setup successfully completed in   0.3 seconds
+
+Maximum memory used throughout the entire GTOINT-calculation: 15.4 MB
+-------------------------------------------------------------------------------
+                                 ORCA SCF
+-------------------------------------------------------------------------------
+
+------------
+SCF SETTINGS
+------------
+Hamiltonian:
+ Ab initio Hamiltonian  Method          .... Hartree-Fock(GTOs)
+
+
+General Settings:
+ Integral files         IntName         .... m008_010
+ Hartree-Fock type      HFTyp           .... RHF
+ Total Charge           Charge          ....    0
+ Multiplicity           Mult            ....    1
+ Number of Electrons    NEL             ....   64
+ Basis Dimension        Dim             ....  172
+ Nuclear Repulsion      ENuc            ....    285.3560901639 Eh
+
+Convergence Acceleration:
+ DIIS                   CNVDIIS         .... on
+   Start iteration      DIISMaxIt       ....    12
+   Startup error        DIISStart       ....  0.200000
+   # of expansion vecs  DIISMaxEq       ....     5
+   Bias factor          DIISBfac        ....   1.050
+   Max. coefficient     DIISMaxC        ....  10.000
+ Trust-Rad. Augm. Hess. CNVTRAH         .... auto
+   Auto Start mean grad. ratio tolernc. ....  1.125000
+   Auto Start start iteration           ....    20
+   Auto Start num. interpolation iter.  ....    10
+   Max. Number of Micro iterations      ....    16
+   Max. Number of Macro iterations      .... Maxiter - #DIIS iter
+   Number of Davidson start vectors     ....     2
+   Converg. threshold I  (grad. norm)   ....   1.000e-05
+   Converg. threshold II (energy diff.) ....   1.000e-08
+   Grad. Scal. Fac. for Micro threshold ....   0.100
+   Minimum threshold for Micro iter.    ....   0.010
+   NR start threshold (gradient norm)   ....   0.001
+   Initial trust radius                 ....   0.400
+   Minimum AH scaling param. (alpha)    ....   1.000
+   Maximum AH scaling param. (alpha)    .... 1000.000
+   Orbital update algorithm             .... Taylor
+   White noise on init. David. guess    .... on
+   Maximum white noise                  ....   0.010
+   Quad. conv. algorithm                .... NR
+ SOSCF                  CNVSOSCF        .... on
+   Start iteration      SOSCFMaxIt      ....   150
+   Startup grad/error   SOSCFStart      ....  0.003300
+ Level Shifting         CNVShift        .... on
+   Level shift para.    LevelShift      ....    0.2500
+   Turn off err/grad.   ShiftErr        ....    0.0010
+ Zerner damping         CNVZerner       .... off
+ Static damping         CNVDamp         .... on
+   Fraction old density DampFac         ....    0.7000
+   Max. Damping (<1)    DampMax         ....    0.9800
+   Min. Damping (>=0)   DampMin         ....    0.0000
+   Turn off err/grad.   DampErr         ....    0.1000
+ Fernandez-Rico         CNVRico         .... off
+
+SCF Procedure:
+ Maximum # iterations   MaxIter         ....   300
+ SCF integral mode      SCFMode         .... Direct
+   Integral package                     .... SHARK and LIBINT hybrid scheme
+ Reset frequency        DirectResetFreq ....    20
+ Integral Threshold     Thresh          ....  2.500e-11 Eh
+ Primitive CutOff       TCut            ....  2.500e-12 Eh
+
+Convergence Tolerance:
+ Convergence Check Mode ConvCheckMode   .... Total+1el-Energy
+ Convergence forced     ConvForced      .... 1
+ Energy Change          TolE            ....  1.000e-08 Eh
+ 1-El. energy change                    ....  1.000e-05 Eh
+ Orbital Gradient       TolG            ....  1.000e-05
+ Orbital Rotation angle TolX            ....  1.000e-05
+ DIIS Error             TolErr          ....  5.000e-07
+
+
+Diagonalization of the overlap matrix:
+Smallest eigenvalue                        ... 4.289e-03
+Time for diagonalization                   ...    0.005 sec
+Threshold for overlap eigenvalues          ... 1.000e-08
+Number of eigenvalues below threshold      ... 0
+Time for construction of square roots      ...    0.001 sec
+Total time needed                          ...    0.006 sec
+
+Time for model grid setup =    0.202 sec
+
+------------------------------
+INITIAL GUESS: MODEL POTENTIAL
+------------------------------
+Loading Hartree-Fock densities                     ... done
+Calculating cut-offs                               ... done
+Initializing the effective Hamiltonian             ... done
+Setting up the integral package (SHARK)            ... done
+Starting the Coulomb interaction                   ... done (   0.1 sec)
+Reading the grid                                   ... done
+Mapping shells                                     ... done
+Starting the XC term evaluation                    ... done (   0.1 sec)
+Transforming the Hamiltonian                       ... done (   0.0 sec)
+Diagonalizing the Hamiltonian                      ... done (   0.0 sec)
+Back transforming the eigenvectors                 ... done (   0.0 sec)
+Now organizing SCF variables                       ... done
+                      ------------------
+                      INITIAL GUESS DONE (   0.4 sec)
+                      ------------------
+--------------
+SCF ITERATIONS
+--------------
+ITER       Energy         Delta-E        Max-DP      RMS-DP      [F,P]     Damp
+               ***  Starting incremental Fock matrix formation  ***
+  0   -383.5075507559   0.000000000000 0.06203493  0.00180961  0.2556362 0.7000
+  1   -383.6522650414  -0.144714285428 0.04464886  0.00136042  0.1571499 0.7000
+                               ***Turning on DIIS***
+  2   -383.7392776935  -0.087012652122 0.09057468  0.00284038  0.0916914 0.0000
+  3   -383.2625425290   0.476735164464 0.03102266  0.00100792  0.0539278 0.0000
+  4   -383.8929465253  -0.630403996291 0.01027978  0.00034833  0.0086699 0.0000
+  5   -383.9121796166  -0.019233091287 0.00561317  0.00018896  0.0072340 0.0000
+                      *** Initiating the SOSCF procedure ***
+                           *** Shutting down DIIS ***
+                      *** Re-Reading the Fockian *** 
+                      *** Removing any level shift *** 
+ITER      Energy       Delta-E        Grad      Rot      Max-DP    RMS-DP
+  6   -383.92009029  -0.0079106703  0.001934  0.001934  0.003142  0.000103
+               *** Restarting incremental Fock matrix formation ***
+  7   -383.91805287   0.0020374128  0.000742  0.001258  0.001415  0.000044
+  8   -383.91806312  -0.0000102454  0.000414  0.001524  0.001335  0.000045
+  9   -383.91806717  -0.0000040488  0.000077  0.000126  0.000251  0.000005
+ 10   -383.91806730  -0.0000001305  0.000052  0.000055  0.000076  0.000002
+ 11   -383.91806735  -0.0000000530  0.000011  0.000021  0.000023  0.000001
+ 12   -383.91806736  -0.0000000042  0.000004  0.000006  0.000007  0.000000
+                 **** Energy Check signals convergence ****
+              ***Rediagonalizing the Fockian in SOSCF/NRSCF***
+
+               *****************************************************
+               *                     SUCCESS                       *
+               *           SCF CONVERGED AFTER  13 CYCLES          *
+               *****************************************************
+
+
+----------------
+TOTAL SCF ENERGY
+----------------
+
+Total Energy       :         -383.91806736 Eh          -10446.94173 eV
+
+Components:
+Nuclear Repulsion  :          285.35609016 Eh            7764.93397 eV
+Electronic Energy  :         -669.27415752 Eh          -18211.87570 eV
+One Electron Energy:        -1086.88263218 Eh          -29575.58001 eV
+Two Electron Energy:          417.60847466 Eh           11363.70431 eV
+
+Virial components:
+Potential Energy   :         -767.29694542 Eh          -20879.21136 eV
+Kinetic Energy     :          383.37887806 Eh           10432.26964 eV
+Virial Ratio       :            2.00140641
+
+
+---------------
+SCF CONVERGENCE
+---------------
+
+  Last Energy change         ...    1.2801e-10  Tolerance :   1.0000e-08
+  Last MAX-Density change    ...    2.8193e-06  Tolerance :   1.0000e-07
+  Last RMS-Density change    ...    7.5482e-08  Tolerance :   5.0000e-09
+  Last Orbital Gradient      ...    9.9219e-07  Tolerance :   1.0000e-05
+  Last Orbital Rotation      ...    1.6157e-06  Tolerance :   1.0000e-05
+
+             **** THE GBW FILE WAS UPDATED (m008_010.gbw) ****
+             **** DENSITY m008_010.scfp WAS UPDATED ****
+             **** ENERGY FILE WAS UPDATED (m008_010.en.tmp) ****
+             **** THE GBW FILE WAS UPDATED (m008_010.gbw) ****
+             **** DENSITY m008_010.scfp WAS UPDATED ****
+----------------
+ORBITAL ENERGIES
+----------------
+
+  NO   OCC          E(Eh)            E(eV) 
+   0   2.0000     -20.545268      -559.0652 
+   1   2.0000     -20.540893      -558.9461 
+   2   2.0000     -11.335610      -308.4576 
+   3   2.0000     -11.328067      -308.2524 
+   4   2.0000     -11.248276      -306.0811 
+   5   2.0000     -11.246466      -306.0319 
+   6   2.0000     -11.244269      -305.9721 
+   7   2.0000     -11.243634      -305.9548 
+   8   2.0000      -1.387012       -37.7425 
+   9   2.0000      -1.356370       -36.9087 
+  10   2.0000      -1.061349       -28.8808 
+  11   2.0000      -1.047193       -28.4956 
+  12   2.0000      -0.973513       -26.4906 
+  13   2.0000      -0.962469       -26.1901 
+  14   2.0000      -0.739318       -20.1179 
+  15   2.0000      -0.733772       -19.9670 
+  16   2.0000      -0.643902       -17.5215 
+  17   2.0000      -0.639468       -17.4008 
+  18   2.0000      -0.638815       -17.3831 
+  19   2.0000      -0.633527       -17.2391 
+  20   2.0000      -0.631606       -17.1869 
+  21   2.0000      -0.622361       -16.9353 
+  22   2.0000      -0.567687       -15.4475 
+  23   2.0000      -0.558126       -15.1874 
+  24   2.0000      -0.551290       -15.0014 
+  25   2.0000      -0.550250       -14.9731 
+  26   2.0000      -0.517689       -14.0870 
+  27   2.0000      -0.515231       -14.0201 
+  28   2.0000      -0.481520       -13.1028 
+  29   2.0000      -0.459447       -12.5022 
+  30   2.0000      -0.414695       -11.2844 
+  31   2.0000      -0.413748       -11.2587 
+  32   0.0000       0.130181         3.5424 
+  33   0.0000       0.148187         4.0324 
+  34   0.0000       0.163098         4.4381 
+  35   0.0000       0.171604         4.6696 
+  36   0.0000       0.224443         6.1074 
+  37   0.0000       0.226014         6.1501 
+  38   0.0000       0.230426         6.2702 
+  39   0.0000       0.230582         6.2745 
+  40   0.0000       0.254395         6.9224 
+  41   0.0000       0.260699         7.0940 
+  42   0.0000       0.270130         7.3506 
+  43   0.0000       0.272350         7.4110 
+  44   0.0000       0.272560         7.4167 
+  45   0.0000       0.284804         7.7499 
+  46   0.0000       0.343275         9.3410 
+  47   0.0000       0.354227         9.6390 
+  48   0.0000       0.438480        11.9317 
+  49   0.0000       0.451848        12.2954 
+  50   0.0000       0.452831        12.3222 
+  51   0.0000       0.456187        12.4135 
+  52   0.0000       0.565430        15.3861 
+  53   0.0000       0.567938        15.4544 
+  54   0.0000       0.609594        16.5879 
+  55   0.0000       0.633000        17.2248 
+  56   0.0000       0.662389        18.0245 
+  57   0.0000       0.677475        18.4350 
+  58   0.0000       0.681250        18.5378 
+  59   0.0000       0.699117        19.0240 
+  60   0.0000       0.710072        19.3221 
+  61   0.0000       0.717826        19.5330 
+  62   0.0000       0.735216        20.0062 
+  63   0.0000       0.784173        21.3384 
+  64   0.0000       0.787951        21.4412 
+  65   0.0000       0.805869        21.9288 
+  66   0.0000       0.827651        22.5215 
+  67   0.0000       0.832300        22.6480 
+  68   0.0000       0.835943        22.7472 
+  69   0.0000       0.838154        22.8073 
+  70   0.0000       0.844988        22.9933 
+  71   0.0000       0.858113        23.3505 
+  72   0.0000       0.862718        23.4758 
+  73   0.0000       0.874927        23.8080 
+  74   0.0000       0.877503        23.8781 
+  75   0.0000       0.888525        24.1780 
+  76   0.0000       0.897823        24.4310 
+  77   0.0000       0.900397        24.5010 
+  78   0.0000       0.907831        24.7033 
+  79   0.0000       0.916480        24.9387 
+  80   0.0000       0.922506        25.1027 
+  81   0.0000       0.941795        25.6275 
+  82   0.0000       1.000503        27.2251 
+  83   0.0000       1.010968        27.5098 
+  84   0.0000       1.094624        29.7862 
+  85   0.0000       1.107423        30.1345 
+  86   0.0000       1.113505        30.3000 
+  87   0.0000       1.130778        30.7700 
+  88   0.0000       1.155087        31.4315 
+  89   0.0000       1.229547        33.4577 
+  90   0.0000       1.323057        36.0022 
+  91   0.0000       1.355532        36.8859 
+  92   0.0000       1.356139        36.9024 
+  93   0.0000       1.361589        37.0507 
+  94   0.0000       1.365977        37.1701 
+  95   0.0000       1.374399        37.3993 
+  96   0.0000       1.418905        38.6104 
+  97   0.0000       1.458025        39.6749 
+  98   0.0000       1.480477        40.2858 
+  99   0.0000       1.525079        41.4995 
+ 100   0.0000       1.582757        43.0690 
+ 101   0.0000       1.592123        43.3239 
+ 102   0.0000       1.616205        43.9792 
+ 103   0.0000       1.621183        44.1146 
+ 104   0.0000       1.623785        44.1854 
+ 105   0.0000       1.632296        44.4170 
+ 106   0.0000       1.651247        44.9327 
+ 107   0.0000       1.652912        44.9780 
+ 108   0.0000       1.694828        46.1186 
+ 109   0.0000       1.714289        46.6482 
+ 110   0.0000       1.772712        48.2380 
+ 111   0.0000       1.802185        49.0400 
+ 112   0.0000       1.816335        49.4250 
+ 113   0.0000       1.823269        49.6137 
+ 114   0.0000       1.829190        49.7748 
+ 115   0.0000       1.848779        50.3078 
+ 116   0.0000       1.860391        50.6238 
+ 117   0.0000       1.873228        50.9731 
+ 118   0.0000       1.907493        51.9055 
+ 119   0.0000       1.914935        52.1080 
+ 120   0.0000       1.939925        52.7880 
+ 121   0.0000       1.941961        52.8434 
+ 122   0.0000       1.966338        53.5068 
+ 123   0.0000       1.989146        54.1274 
+ 124   0.0000       1.994614        54.2762 
+ 125   0.0000       2.022654        55.0392 
+ 126   0.0000       2.036487        55.4156 
+ 127   0.0000       2.051086        55.8129 
+ 128   0.0000       2.054163        55.8966 
+ 129   0.0000       2.080764        56.6205 
+ 130   0.0000       2.111375        57.4534 
+ 131   0.0000       2.142955        58.3128 
+ 132   0.0000       2.199969        59.8642 
+ 133   0.0000       2.200177        59.8699 
+ 134   0.0000       2.211352        60.1740 
+ 135   0.0000       2.235034        60.8184 
+ 136   0.0000       2.266495        61.6745 
+ 137   0.0000       2.272536        61.8388 
+ 138   0.0000       2.313810        62.9620 
+ 139   0.0000       2.365180        64.3598 
+ 140   0.0000       2.417947        65.7957 
+ 141   0.0000       2.423074        65.9352 
+ 142   0.0000       2.444044        66.5058 
+ 143   0.0000       2.447186        66.5913 
+ 144   0.0000       2.485223        67.6264 
+ 145   0.0000       2.493999        67.8652 
+ 146   0.0000       2.505096        68.1671 
+ 147   0.0000       2.511526        68.3421 
+ 148   0.0000       2.645266        71.9813 
+ 149   0.0000       2.652047        72.1659 
+ 150   0.0000       2.664294        72.4991 
+ 151   0.0000       2.672956        72.7348 
+ 152   0.0000       2.709445        73.7277 
+ 153   0.0000       2.710605        73.7593 
+ 154   0.0000       2.726982        74.2050 
+ 155   0.0000       2.766286        75.2745 
+ 156   0.0000       2.772797        75.4516 
+ 157   0.0000       2.802791        76.2678 
+ 158   0.0000       2.803838        76.2963 
+ 159   0.0000       2.823944        76.8434 
+ 160   0.0000       2.880661        78.3868 
+ 161   0.0000       3.035318        82.5952 
+ 162   0.0000       3.096166        84.2510 
+ 163   0.0000       3.109915        84.6251 
+ 164   0.0000       3.114138        84.7400 
+ 165   0.0000       3.164841        86.1197 
+ 166   0.0000       3.462315        94.2144 
+ 167   0.0000       3.511219        95.5451 
+ 168   0.0000       3.681881       100.1891 
+ 169   0.0000       3.745728       101.9265 
+ 170   0.0000       3.817211       103.8716 
+ 171   0.0000       3.873262       105.3968 
+
+                    ********************************
+                    * MULLIKEN POPULATION ANALYSIS *
+                    ********************************
+
+-----------------------
+MULLIKEN ATOMIC CHARGES
+-----------------------
+   0 C :    0.085831
+   1 C :   -0.042706
+   2 C :   -0.048934
+   3 O :   -0.388366
+   4 H :    0.071625
+   5 H :    0.085785
+   6 H :    0.043414
+   7 H :    0.074201
+   8 H :    0.068369
+   9 H :    0.050783
+  10 C :    0.113840
+  11 C :   -0.076963
+  12 C :   -0.075101
+  13 O :   -0.332157
+  14 H :    0.054496
+  15 H :    0.054428
+  16 H :    0.071306
+  17 H :    0.058054
+  18 H :    0.064412
+  19 H :    0.067685
+Sum of atomic charges:    0.0000000
+
+--------------------------------
+MULLIKEN REDUCED ORBITAL CHARGES
+--------------------------------
+  0 C s       :     3.206994  s :     3.206994
+      pz      :     0.718157  p :     2.514270
+      px      :     0.930498
+      py      :     0.865616
+      dz2     :     0.013707  d :     0.192905
+      dxz     :     0.015263
+      dyz     :     0.045939
+      dx2y2   :     0.050770
+      dxy     :     0.067227
+  1 C s       :     3.022940  s :     3.022940
+      pz      :     0.998171  p :     2.967048
+      px      :     0.940000
+      py      :     1.028877
+      dz2     :     0.005084  d :     0.052719
+      dxz     :     0.012279
+      dyz     :     0.013163
+      dx2y2   :     0.015709
+      dxy     :     0.006485
+  2 C s       :     3.036845  s :     3.036845
+      pz      :     1.007314  p :     2.958147
+      px      :     1.001741
+      py      :     0.949092
+      dz2     :     0.012227  d :     0.053942
+      dxz     :     0.005316
+      dyz     :     0.009253
+      dx2y2   :     0.012859
+      dxy     :     0.014288
+  3 O s       :     3.791358  s :     3.791358
+      pz      :     1.444296  p :     4.578365
+      px      :     1.742851
+      py      :     1.391218
+      dz2     :     0.002290  d :     0.018643
+      dxz     :     0.000264
+      dyz     :     0.005473
+      dx2y2   :     0.006245
+      dxy     :     0.004370
+  4 H s       :     0.896991  s :     0.896991
+      pz      :     0.005523  p :     0.031384
+      px      :     0.019121
+      py      :     0.006739
+  5 H s       :     0.884153  s :     0.884153
+      pz      :     0.020872  p :     0.030062
+      px      :     0.004794
+      py      :     0.004396
+  6 H s       :     0.926734  s :     0.926734
+      pz      :     0.006751  p :     0.029852
+      px      :     0.004405
+      py      :     0.018696
+  7 H s       :     0.892750  s :     0.892750
+      pz      :     0.014891  p :     0.033049
+      px      :     0.012423
+      py      :     0.005735
+  8 H s       :     0.900977  s :     0.900977
+      pz      :     0.007751  p :     0.030654
+      px      :     0.005059
+      py      :     0.017844
+  9 H s       :     0.916753  s :     0.916753
+      pz      :     0.013168  p :     0.032465
+      px      :     0.004734
+      py      :     0.014563
+ 10 C s       :     3.163407  s :     3.163407
+      pz      :     0.955336  p :     2.512800
+      px      :     0.863102
+      py      :     0.694363
+      dz2     :     0.050700  d :     0.209953
+      dxz     :     0.067308
+      dyz     :     0.021298
+      dx2y2   :     0.032802
+      dxy     :     0.037846
+ 11 C s       :     3.052368  s :     3.052368
+      pz      :     0.947727  p :     2.969693
+      px      :     1.035105
+      py      :     0.986861
+      dz2     :     0.020217  d :     0.054903
+      dxz     :     0.012604
+      dyz     :     0.004953
+      dx2y2   :     0.006659
+      dxy     :     0.010471
+ 12 C s       :     3.030729  s :     3.030729
+      pz      :     1.011552  p :     2.989911
+      px      :     0.979613
+      py      :     0.998746
+      dz2     :     0.016129  d :     0.054461
+      dxz     :     0.012961
+      dyz     :     0.004379
+      dx2y2   :     0.007696
+      dxy     :     0.013296
+ 13 O s       :     3.761850  s :     3.761850
+      pz      :     1.791223  p :     4.549212
+      px      :     1.418500
+      py      :     1.339488
+      dz2     :     0.002463  d :     0.021095
+      dxz     :     0.005225
+      dyz     :     0.001291
+      dx2y2   :     0.006029
+      dxy     :     0.006086
+ 14 H s       :     0.914414  s :     0.914414
+      pz      :     0.020209  p :     0.031091
+      px      :     0.005473
+      py      :     0.005409
+ 15 H s       :     0.913575  s :     0.913575
+      pz      :     0.006012  p :     0.031996
+      px      :     0.008151
+      py      :     0.017833
+ 16 H s       :     0.899029  s :     0.899029
+      pz      :     0.004530  p :     0.029665
+      px      :     0.012327
+      py      :     0.012808
+ 17 H s       :     0.912197  s :     0.912197
+      pz      :     0.004518  p :     0.029749
+      px      :     0.007147
+      py      :     0.018084
+ 18 H s       :     0.905864  s :     0.905864
+      pz      :     0.008583  p :     0.029724
+      px      :     0.016631
+      py      :     0.004510
+ 19 H s       :     0.901620  s :     0.901620
+      pz      :     0.006158  p :     0.030695
+      px      :     0.010718
+      py      :     0.013819
+
+
+                     *******************************
+                     * LOEWDIN POPULATION ANALYSIS *
+                     *******************************
+
+----------------------
+LOEWDIN ATOMIC CHARGES
+----------------------
+   0 C :    0.024172
+   1 C :   -0.060448
+   2 C :   -0.072958
+   3 O :   -0.152346
+   4 H :    0.046626
+   5 H :    0.062790
+   6 H :    0.030085
+   7 H :    0.044367
+   8 H :    0.051734
+   9 H :    0.025977
+  10 C :   -0.030340
+  11 C :   -0.068046
+  12 C :   -0.068531
+  13 O :   -0.087441
+  14 H :    0.035765
+  15 H :    0.035389
+  16 H :    0.053695
+  17 H :    0.043396
+  18 H :    0.038947
+  19 H :    0.047166
+
+-------------------------------
+LOEWDIN REDUCED ORBITAL CHARGES
+-------------------------------
+  0 C s       :     2.854984  s :     2.854984
+      pz      :     0.724193  p :     2.699010
+      px      :     0.964372
+      py      :     1.010445
+      dz2     :     0.032087  d :     0.421834
+      dxz     :     0.032278
+      dyz     :     0.092093
+      dx2y2   :     0.118332
+      dxy     :     0.147042
+  1 C s       :     2.801327  s :     2.801327
+      pz      :     1.043584  p :     3.112545
+      px      :     1.015684
+      py      :     1.053276
+      dz2     :     0.012686  d :     0.146576
+      dxz     :     0.035945
+      dyz     :     0.039540
+      dx2y2   :     0.041015
+      dxy     :     0.017391
+  2 C s       :     2.809972  s :     2.809972
+      pz      :     1.038244  p :     3.109684
+      px      :     1.048317
+      py      :     1.023123
+      dz2     :     0.037634  d :     0.153302
+      dxz     :     0.013184
+      dyz     :     0.025134
+      dx2y2   :     0.041201
+      dxy     :     0.036149
+  3 O s       :     3.526340  s :     3.526340
+      pz      :     1.422908  p :     4.597370
+      px      :     1.700748
+      py      :     1.473713
+      dz2     :     0.003805  d :     0.028636
+      dxz     :     0.000407
+      dyz     :     0.006462
+      dx2y2   :     0.011148
+      dxy     :     0.006814
+  4 H s       :     0.872904  s :     0.872904
+      pz      :     0.016282  p :     0.080470
+      px      :     0.045363
+      py      :     0.018825
+  5 H s       :     0.866334  s :     0.866334
+      pz      :     0.044598  p :     0.070876
+      px      :     0.014059
+      py      :     0.012219
+  6 H s       :     0.896175  s :     0.896175
+      pz      :     0.018622  p :     0.073741
+      px      :     0.014139
+      py      :     0.040979
+  7 H s       :     0.870229  s :     0.870229
+      pz      :     0.036610  p :     0.085404
+      px      :     0.031897
+      py      :     0.016896
+  8 H s       :     0.872166  s :     0.872166
+      pz      :     0.019465  p :     0.076100
+      px      :     0.016523
+      py      :     0.040112
+  9 H s       :     0.888544  s :     0.888544
+      pz      :     0.032703  p :     0.085479
+      px      :     0.016966
+      py      :     0.035811
+ 10 C s       :     2.828436  s :     2.828436
+      pz      :     1.034972  p :     2.731701
+      px      :     0.995890
+      py      :     0.700839
+      dz2     :     0.114472  d :     0.470202
+      dxz     :     0.155304
+      dyz     :     0.046997
+      dx2y2   :     0.077090
+      dxy     :     0.076339
+ 11 C s       :     2.814491  s :     2.814491
+      pz      :     1.024876  p :     3.100102
+      px      :     1.051156
+      py      :     1.024070
+      dz2     :     0.052581  d :     0.153453
+      dxz     :     0.037762
+      dyz     :     0.014360
+      dx2y2   :     0.019725
+      dxy     :     0.029024
+ 12 C s       :     2.802918  s :     2.802918
+      pz      :     1.044724  p :     3.112291
+      px      :     1.031694
+      py      :     1.035873
+      dz2     :     0.048293  d :     0.153322
+      dxz     :     0.033476
+      dyz     :     0.009880
+      dx2y2   :     0.020823
+      dxy     :     0.040850
+ 13 O s       :     3.489697  s :     3.489697
+      pz      :     1.747724  p :     4.564417
+      px      :     1.491027
+      py      :     1.325666
+      dz2     :     0.004453  d :     0.033326
+      dxz     :     0.009570
+      dyz     :     0.001775
+      dx2y2   :     0.009612
+      dxy     :     0.007916
+ 14 H s       :     0.883928  s :     0.883928
+      pz      :     0.047496  p :     0.080308
+      px      :     0.017018
+      py      :     0.015794
+ 15 H s       :     0.883134  s :     0.883134
+      pz      :     0.018042  p :     0.081477
+      px      :     0.022053
+      py      :     0.041382
+ 16 H s       :     0.876930  s :     0.876930
+      pz      :     0.013349  p :     0.069376
+      px      :     0.027637
+      py      :     0.028390
+ 17 H s       :     0.885182  s :     0.885182
+      pz      :     0.013696  p :     0.071422
+      px      :     0.018509
+      py      :     0.039218
+ 18 H s       :     0.886732  s :     0.886732
+      pz      :     0.023435  p :     0.074321
+      px      :     0.037958
+      py      :     0.012928
+ 19 H s       :     0.877221  s :     0.877221
+      pz      :     0.017756  p :     0.075613
+      px      :     0.025874
+      py      :     0.031982
+
+
+                      *****************************
+                      * MAYER POPULATION ANALYSIS *
+                      *****************************
+
+  NA   - Mulliken gross atomic population
+  ZA   - Total nuclear charge
+  QA   - Mulliken gross atomic charge
+  VA   - Mayer's total valence
+  BVA  - Mayer's bonded valence
+  FA   - Mayer's free valence
+
+  ATOM       NA         ZA         QA         VA         BVA        FA
+  0 C      5.9142     6.0000     0.0858     4.1248     4.1248     0.0000
+  1 C      6.0427     6.0000    -0.0427     3.8899     3.8899     0.0000
+  2 C      6.0489     6.0000    -0.0489     3.8797     3.8797     0.0000
+  3 O      8.3884     8.0000    -0.3884     2.0856     2.0856    -0.0000
+  4 H      0.9284     1.0000     0.0716     0.9968     0.9968    -0.0000
+  5 H      0.9142     1.0000     0.0858     0.9817     0.9817     0.0000
+  6 H      0.9566     1.0000     0.0434     0.9776     0.9776    -0.0000
+  7 H      0.9258     1.0000     0.0742     0.9825     0.9825     0.0000
+  8 H      0.9316     1.0000     0.0684     1.0035     1.0035     0.0000
+  9 H      0.9492     1.0000     0.0508     0.9776     0.9776     0.0000
+ 10 C      5.8862     6.0000     0.1138     4.2178     4.2178     0.0000
+ 11 C      6.0770     6.0000    -0.0770     3.8798     3.8798    -0.0000
+ 12 C      6.0751     6.0000    -0.0751     3.8905     3.8905     0.0000
+ 13 O      8.3322     8.0000    -0.3322     2.1592     2.1592     0.0000
+ 14 H      0.9455     1.0000     0.0545     0.9954     0.9954     0.0000
+ 15 H      0.9456     1.0000     0.0544     0.9789     0.9789     0.0000
+ 16 H      0.9287     1.0000     0.0713     0.9780     0.9780     0.0000
+ 17 H      0.9419     1.0000     0.0581     0.9781     0.9781     0.0000
+ 18 H      0.9356     1.0000     0.0644     0.9942     0.9942     0.0000
+ 19 H      0.9323     1.0000     0.0677     0.9783     0.9783     0.0000
+
+  Mayer bond orders larger than 0.100000
+B(  0-C ,  1-C ) :   1.0137 B(  0-C ,  2-C ) :   1.0214 B(  0-C ,  3-O ) :   2.0331 
+B(  1-C ,  7-H ) :   0.9632 B(  1-C ,  8-H ) :   0.9769 B(  1-C ,  9-H ) :   0.9695 
+B(  2-C ,  4-H ) :   0.9667 B(  2-C ,  5-H ) :   0.9565 B(  2-C ,  6-H ) :   0.9732 
+B( 10-C , 11-C ) :   1.0230 B( 10-C , 12-C ) :   1.0278 B( 10-C , 13-O ) :   2.1161 
+B( 11-C , 17-H ) :   0.9690 B( 11-C , 18-H ) :   0.9763 B( 11-C , 19-H ) :   0.9612 
+B( 12-C , 14-H ) :   0.9754 B( 12-C , 15-H ) :   0.9707 B( 12-C , 16-H ) :   0.9615 
+
+
+-------
+TIMINGS
+-------
+
+Total SCF time: 0 days 0 hours 0 min 27 sec 
+
+Total time                  ....      27.465 sec
+Sum of individual times     ....      27.265 sec  ( 99.3%)
+
+Fock matrix formation       ....      26.761 sec  ( 97.4%)
+Diagonalization             ....       0.031 sec  (  0.1%)
+Density matrix formation    ....       0.003 sec  (  0.0%)
+Population analysis         ....       0.016 sec  (  0.1%)
+Initial guess               ....       0.218 sec  (  0.8%)
+Orbital Transformation      ....       0.000 sec  (  0.0%)
+Orbital Orthonormalization  ....       0.000 sec  (  0.0%)
+DIIS solution               ....       0.015 sec  (  0.1%)
+SOSCF solution              ....       0.020 sec  (  0.1%)
+
+Maximum memory used throughout the entire SCF-calculation: 239.1 MB
+
+------------------------------------------------------------------------------
+                                ORCA  MP2 
+------------------------------------------------------------------------------
+
+Freezing NCore=16 chemical core electrons
+Initializing SHARK ... done
+
+
+------------------------------------------------------------------------------
+                           ORCA ORBITAL LOCALIZATION
+------------------------------------------------------------------------------
+
+Input orbitals are from                  ... m008_010.gbw
+Output orbitals are to                   ... m008_010.loc
+Max. number of iterations                ... 128
+Localizations seeded randomly            ... off
+Convergence tolerance                    ... 1.000e-06
+Treshold for strong local MOs            ... 9.500e-01
+Treshold for bond MOs                    ... 8.500e-01
+Operator                                 ... 0
+Orbital range for localization           ... 8 to 31
+Localization criterion                   ... FOSTER-BOYS (AUGMENTED HESSIAN)
+Doing the dipole integrals     ... o.k.
+Initial value of the localization sum : 12425.741998
+ITERATION   0 : L=12440.8613271669 DL=  1.51e+01 (AVERGE_DL)=    0.2340516543 
+ITERATION   1 : L=12442.5195475239 DL=  1.66e+00 (AVERGE_DL)=    0.0775115783 
+ITERATION   2 : L=12442.5835698511 DL=  6.40e-02 (AVERGE_DL)=    0.0152303957 
+ITERATION   3 : L=12442.5861226371 DL=  2.55e-03 (AVERGE_DL)=    0.0030412538 
+ITERATION   4 : L=12442.5863943305 DL=  2.72e-04 (AVERGE_DL)=    0.0009921676 
+ITERATION   5 : L=12442.5864164559 DL=  2.21e-05 (AVERGE_DL)=    0.0002831335 
+ITERATION   6 : L=12442.5864183169 DL=  1.86e-06 (AVERGE_DL)=    0.0000821127 
+ITERATION   7 : L=12442.5864184603 DL=  1.43e-07 (AVERGE_DL)=    0.0000227963 
+LOCALIZATION SUM CONVERGED
+
+------------------------------------------------------
+AUGMENTED HESSIAN OPTIMIZATION OF FOSTER-BOYS ORBITALS
+------------------------------------------------------
+
+Spin operator:           0
+Orbital window:          8 to 31
+Number of iterations:    128
+Gradient tolerance:      1.000e-06
+Number of pairs:         276
+Davidson threshold:      2000
+Diagonalization method:  LAPACK
+Iter:    0   L: 12442.5864184603   Grad. norm: 6.618476e-04
+   *** Likely close to a maximum now. ***
+       Augmented Hessian eigenvalues:  2.69e-08 -1.61e+00 -1.87e+00 -2.38e+00 ... 
+Iter:    1   L: 12442.5864184738   Grad. norm: 1.157834e-08
+LOCALIZATION HAS CONVERGED.
+
+Eigenvalues of the Hessian:
+  0 -1.611e+00
+  1 -1.874e+00
+  2 -2.382e+00
+  3 -2.477e+00
+  4 -3.154e+00
+  5 -3.237e+00
+  6 -5.506e+00
+  7 -5.802e+00
+  8 -6.749e+00
+  9 -6.783e+00
+    ...
+
+
+--------------------------------------------------------------------------------
+                    LOCALIZED MOLECULAR ORBITAL COMPOSITIONS
+--------------------------------------------------------------------------------
+
+The Mulliken populations for each LMO on each atom are computed
+The LMO`s will be ordered according to atom index and type
+  (A) Strongly localized MO`s have populations of >=0.950 on one atom
+  (B) Two center bond orbitals have populations of >=0.850 on two atoms
+  (C) Other MO`s are considered to be `delocalized`
+
+FOUND  -   4 strongly local MO`s
+       -  20 two center bond MO`s
+       -   0 significantly delocalized MO`s
+
+Rather strongly localized orbitals:
+MO  11:  13O  -   0.955359
+MO  10:  13O  -   0.955877
+MO   9:   3O  -   0.963712
+MO   8:   3O  -   0.961595
+Bond-like localized orbitals:
+MO  31:  19H  -   0.480733  and  11C  -   0.515844
+MO  30:  18H  -   0.476046  and  11C  -   0.533211
+MO  29:  17H  -   0.486629  and  11C  -   0.518180
+MO  28:  16H  -   0.478087  and  12C  -   0.519330
+MO  27:  15H  -   0.488152  and  12C  -   0.516254
+MO  26:  14H  -   0.481842  and  12C  -   0.525752
+MO  25:  13O  -   0.633888  and  10C  -   0.375177
+MO  24:  13O  -   0.638542  and  10C  -   0.373363
+MO  23:  12C  -   0.519897  and  10C  -   0.531541
+MO  22:  11C  -   0.517180  and  10C  -   0.537336
+MO  21:   9H  -   0.489859  and   1C  -   0.511618
+MO  20:   8H  -   0.472529  and   1C  -   0.538463
+MO  19:   7H  -   0.474727  and   1C  -   0.519435
+MO  18:   6H  -   0.494059  and   2C  -   0.515281
+MO  17:   5H  -   0.468505  and   2C  -   0.526116
+MO  16:   4H  -   0.471931  and   2C  -   0.529544
+MO  15:   3O  -   0.653276  and   0C  -   0.357085
+MO  14:   3O  -   0.633277  and   0C  -   0.382876
+MO  13:   2C  -   0.497037  and   0C  -   0.549179
+MO  12:   1C  -   0.490226  and   0C  -   0.562210
+Localized MO's were stored in: m008_010.loc
+
+
+
+Calculating differential overlap integrals ... ok
+Threshold for domain construction in prescreening: TCutDOPre = 3.0e-02
+
+--------------------------
+ELECTRON PAIR PRESCREENING
+--------------------------
+
+Dipole-based pair screening          .... used
+
+   TCutDOij = 1.000000e-05
+   TCutPre  = 1.000000e-06
+   .... Finished loop over pairs
+
+                  =====================================
+                   143 OF  300 PAIRS WERE SKIPPED 
+                  =====================================
+
+Total time spent in the prescreening                  ...     0.007 sec
+sum of pair energies estimated for screened out pairs ...      -0.000005082894 Eh
+
+---------------------------
+MAP CONSTRUCTION THRESHOLDS
+---------------------------
+    TCutMKN     ...     1.0e-03
+    TCutDO      ...     1.0e-02
+    TCutC(MO)   ...     1.0e-03
+    TCutC(PAO)  ...     1.0e-03
+
+--------------------------------
+LOCAL RI TRANSFORMATION (IAVPAO)
+--------------------------------
+
+Orbital window:       8 to 31
+Number of PAOs:     172
+Basis functions:    172 (84 shells)
+Aux. functions:     616 (216 shells)
+Use SHARK:           on
+
+Processing maps (0.0 sec)
+Average map sizes:
+   Aux shells -> MOs              12.7
+   Aux shells -> PAOs            169.5
+   MOs        -> AO shells        41.9
+   PAOs       -> AO shells        42.0
+
+Calculating integrals (0.7 sec, 10.124 MB)
+Sorting integrals (0.0 sec, 5.746 MB)
+Total time for the integral transformation: 0.7 sec
+
+----------------------------
+Local MP2 Energy Calculation
+----------------------------
+Number of orbital pairs included:    157
+Truncation parameters:
+    PAOOverlapThresh    =        1.000e-08
+    TCutPNO             =        1.000e-08
+
+Spin component scaling                      .... not used
+MP2 energy scaling factor                   .... 1.000
+
+Formation of semicanonical amplitudes.
+ 10% done.
+ 20% done.
+ 30% done.
+ 40% done.
+ 50% done.
+ 60% done.
+ 70% done.
+ 80% done.
+ 90% done.
+100% done.
+
+Finished the LMP2 guess in 1.1 sec.
+
+Average number of PAOs per pair         85.4
+Average number of nrPAOs per pair       70.4
+Average number of PNOs per pair         41.2
+Average number of AUX  per pair        263.0
+
+Semicanonical MP2 energy:                   -1.157355944026 Eh
+Semicanonical MP2 energy in PNO basis:      -1.157323487005 Eh
+
+Initial amplitudes guess done. Entering DLPNO-MP2 iteration loop:
+   Max. no of iterations          ...  100
+   Energy convergence tolerance   ...    1.0e-08 Eh
+   Residual convergence tolerance ...    5.0e-08
+   Fock matrix cutoff             ...    1.0e-05 Eh
+   Max # vectors in DIIS          ...  7
+   Start iteration of DIIS        ...  0
+   Levelshift                     ...  2.000e-01 Eh
+   Damping before turning on DIIS ...  5.000e-01
+   Damping after turning on DIIS  ...  0.000e+00
+
+                           *** Turning on DIIS ***
+Iter=   0:  ECORR= -1.187825486155  DE=   3.1e-02 RMAX=   2.3e-02
+Iter=   1:  ECORR= -1.203349978319  DE=   1.6e-02 RMAX=   1.1e-02
+Iter=   2:  ECORR= -1.206521722733  DE=   3.2e-03 RMAX=   4.3e-03
+Iter=   3:  ECORR= -1.206942605342  DE=   4.2e-04 RMAX=   1.6e-03
+Iter=   4:  ECORR= -1.206923911638  DE=   1.9e-05 RMAX=   3.7e-04
+Iter=   5:  ECORR= -1.206913485730  DE=   1.0e-05 RMAX=   7.5e-05
+Iter=   6:  ECORR= -1.206911842925  DE=   1.6e-06 RMAX=   9.9e-06
+Iter=   7:  ECORR= -1.206911882295  DE=   3.9e-08 RMAX=   2.2e-06
+Iter=   8:  ECORR= -1.206911941882  DE=   6.0e-08 RMAX=   4.8e-07
+Iter=   9:  ECORR= -1.206911934934  DE=   6.9e-09 RMAX=   1.4e-07
+Iter=  10:  ECORR= -1.206911938920  DE=   4.0e-09 RMAX=   4.1e-08 => CONVERGED
+
+Finished the DLPNO-MP2 iterations in 2.5 sec.
+
+LMP2 correlation energy (all non-screened pairs)      ...     -1.206911938920 Eh
+Semicanonical PNO correction to energy                ...     -0.000032457021 Eh
+Sum of pair energies estimated for screened out pairs ...     -0.000005082894 Eh
+                                                         -----------------------
+Total:                                                ...     -1.206949478835 Eh
+
+------------------------------------------------------
+ DLPNO-MP2 CORRELATION ENERGY:      -1.206949478835 Eh
+------------------------------------------------------
+
+TIMINGS FOR DLPNO-MP2:
+Localization                             ...        0.164 sec
+Differential overlap integrals           ...        1.099 sec
+Prescreening                             ...        0.155 sec
+Map setup                                ...        0.003 sec
+(ia|v) trafo                             ...        0.677 sec
+Semicanonical amplitudes                 ...        0.903 sec
+PNO construction                         ...        0.203 sec
+DLPNO-MP2 iterations                     ...        2.463 sec
+                                             ----------------
+Total time                                          5.977 sec
+
+
+---------------------------------------
+MP2 TOTAL ENERGY:     -385.125016835 Eh
+---------------------------------------
+
+Maximum memory used throughout the entire MP2-calculation: 115.0 MB
+
+-------------------------   --------------------
+FINAL SINGLE POINT ENERGY      -385.125016834689
+-------------------------   --------------------
+
+
+                            ***************************************
+                            *     ORCA property calculations      *
+                            ***************************************
+
+
+  WARNING: The energy has been calculated at the MP2 level but the densities
+           used in the property calculations are still SCF densities
+           MP2 response densities have not been calculated 
+           use %mp2 Density relaxed end
+           or  %mp2 Density unrelaxed end
+
+                                    ---------------------
+                                    Active property flags
+                                    ---------------------
+   (+) Dipole Moment
+
+
+------------------------------------------------------------------------------
+                       ORCA ELECTRIC PROPERTIES CALCULATION
+------------------------------------------------------------------------------
+
+Dipole Moment Calculation                       ... on
+Quadrupole Moment Calculation                   ... off
+Polarizability Calculation                      ... off
+GBWName                                         ... m008_010.gbw
+Electron density                                ... m008_010.scfp
+The origin for moment calculation is the CENTER OF MASS  = (13.174296, 10.139031 -10.316613)
+
+-------------
+DIPOLE MOMENT
+-------------
+                                X             Y             Z
+Electronic contribution:     -2.59535       4.22920      -1.38349
+Nuclear contribution   :      3.43255      -5.83939       1.89732
+                        -----------------------------------------
+Total Dipole Moment    :      0.83720      -1.61018       0.51384
+                        -----------------------------------------
+Magnitude (a.u.)       :      1.88617
+Magnitude (Debye)      :      4.79425
+
+
+
+--------------------
+Rotational spectrum 
+--------------------
+ 
+Rotational constants in cm-1:     0.107669     0.003865     0.003827 
+Rotational constants in MHz :  3227.823549   115.878288   114.734244 
+
+ Dipole components along the rotational axes: 
+x,y,z [a.u.] :     0.087095    -0.849772    -1.681644 
+x,y,z [Debye]:     0.221378    -2.159948    -4.274398 
+
+ 
+
+Timings for individual modules:
+
+Sum of individual times         ...       33.776 sec (=   0.563 min)
+GTO integral calculation        ...        0.292 sec (=   0.005 min)   0.9 %
+SCF iterations                  ...       27.478 sec (=   0.458 min)  81.4 %
+MP2 module                      ...        6.005 sec (=   0.100 min)  17.8 %
+                             ****ORCA TERMINATED NORMALLY****
+TOTAL RUN TIME: 0 days 0 hours 0 minutes 33 seconds 897 msec
